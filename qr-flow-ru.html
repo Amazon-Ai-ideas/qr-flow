@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Flow — Перестаньте терять деньги на возвратах</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0e0e0e;
+    --white: #fafaf7;
+    --cream: #f4f1ea;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --gold-dark: #8a6c2a;
+    --text: #1a1a18;
+    --muted: #6b6b65;
+    --border: rgba(0,0,0,0.1);
+    --red: #c0392b;
+    --green: #1a6b3c;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(250,250,247,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.1rem; letter-spacing: 0.02em; }
+  .nav-cta {
+    background: var(--black); color: var(--white);
+    padding: 0.5rem 1.25rem; border-radius: 2px;
+    font-size: 0.85rem; font-weight: 500; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-dark); }
+
+  section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 8rem; padding-bottom: 4rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold-dark);
+    border: 0.5px solid var(--gold);
+    padding: 0.35rem 0.85rem; border-radius: 2px;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 860px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--gold-dark); }
+
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted);
+    max-width: 580px; margin-bottom: 3rem; font-weight: 300;
+  }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--black); color: var(--white);
+    padding: 0.85rem 2rem; border-radius: 2px;
+    font-size: 0.95rem; font-weight: 500; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-dark); }
+
+  .btn-secondary {
+    border: 0.5px solid var(--black); color: var(--black);
+    padding: 0.85rem 2rem; border-radius: 2px;
+    font-size: 0.95rem; font-weight: 400; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--cream); }
+
+  .stat-strip { background: var(--black); padding: 3rem 2rem; }
+  .stat-strip-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem; color: var(--gold);
+    display: block; line-height: 1;
+  }
+  .stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.55); margin-top: 0.5rem; }
+
+  .section-label {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    line-height: 1.15; letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+  }
+
+  .problem-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+
+  .problem-card {
+    background: var(--cream);
+    border: 0.5px solid var(--border);
+    border-radius: 4px; padding: 2rem;
+  }
+
+  .problem-card.highlight {
+    background: var(--black); color: var(--white);
+    border-color: transparent;
+  }
+
+  .problem-pct {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem; color: var(--red);
+    display: block; line-height: 1; margin-bottom: 0.5rem;
+  }
+  .problem-card.highlight .problem-pct { color: var(--gold); }
+  .problem-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .problem-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+  .problem-card.highlight p { color: rgba(255,255,255,0.6); }
+  .source-note { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; }
+
+  .funnel-wrap { margin-top: 3rem; }
+
+  .funnel-step {
+    display: grid; grid-template-columns: 48px 1fr;
+    gap: 1.5rem; margin-bottom: 0; position: relative;
+  }
+
+  .funnel-step:not(:last-child)::after {
+    content: ''; position: absolute; left: 23px; top: 48px;
+    width: 1px; height: calc(100% - 8px); background: var(--border);
+  }
+
+  .funnel-num {
+    width: 48px; height: 48px;
+    background: var(--cream); border: 0.5px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .funnel-content { padding-bottom: 2.5rem; }
+  .funnel-content h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.25rem; }
+  .funnel-content p { font-size: 0.9rem; color: var(--muted); }
+  .funnel-content .tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    background: #e8f5ee; color: var(--green);
+    padding: 0.2rem 0.6rem; border-radius: 2px; margin-top: 0.5rem;
+  }
+
+  .roi-section { background: var(--cream); border-radius: 4px; padding: 3rem; margin-top: 3rem; }
+
+  .roi-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; margin-top: 2rem;
+  }
+  @media (max-width: 640px) { .roi-grid { grid-template-columns: 1fr; } }
+
+  .roi-inputs label {
+    display: block; font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.4rem; margin-top: 1.25rem;
+  }
+  .roi-inputs label:first-child { margin-top: 0; }
+  .roi-inputs input[type=range] { width: 100%; margin-bottom: 0.25rem; accent-color: var(--gold-dark); }
+  .roi-inputs .val { font-size: 1.1rem; font-weight: 500; }
+
+  .roi-results { display: flex; flex-direction: column; gap: 1rem; }
+
+  .roi-card {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 4px; padding: 1.25rem 1.5rem;
+  }
+  .roi-card .label { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.25rem; }
+  .roi-card .value { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--green); }
+  .roi-card .value.cost { color: var(--red); }
+
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+
+  .pricing-card { border: 0.5px solid var(--border); border-radius: 4px; padding: 2rem; position: relative; }
+  .pricing-card.featured { border: 1.5px solid var(--black); }
+
+  .featured-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--black); color: var(--white);
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 0.25rem 0.85rem; border-radius: 2px;
+  }
+
+  .pricing-tier { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .pricing-sku { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+  .pricing-price { font-family: 'DM Serif Display', serif; font-size: 2.2rem; margin: 1rem 0 0.25rem; }
+  .pricing-setup { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+
+  .pricing-features { list-style: none; }
+  .pricing-features li {
+    font-size: 0.9rem; color: var(--muted);
+    padding: 0.4rem 0; border-top: 0.5px solid var(--border);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .pricing-features li::before { content: '→'; font-size: 0.75rem; color: var(--gold-dark); flex-shrink: 0; }
+
+  .timeline { margin-top: 3rem; }
+
+  .timeline-row {
+    display: grid; grid-template-columns: 120px 1fr;
+    gap: 2rem; margin-bottom: 2rem; padding-bottom: 2rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .timeline-row:last-child { border-bottom: none; }
+  .timeline-week { font-family: 'DM Serif Display', serif; font-size: 0.9rem; color: var(--gold-dark); padding-top: 0.2rem; }
+  .timeline-content h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.35rem; }
+  .timeline-content p { font-size: 0.9rem; color: var(--muted); }
+
+  .faq-list { margin-top: 3rem; }
+  .faq-item { border-top: 0.5px solid var(--border); padding: 1.5rem 0; }
+  .faq-item:last-child { border-bottom: 0.5px solid var(--border); }
+  .faq-q { font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .faq-a { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+  .cta-final { background: var(--black); color: var(--white); text-align: center; padding: 6rem 2rem; }
+  .cta-final-inner { max-width: 600px; margin: 0 auto; }
+  .cta-final h2 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); color: var(--white); margin-bottom: 1rem; }
+  .cta-final p { color: rgba(255,255,255,0.55); margin-bottom: 2rem; font-size: 1rem; }
+
+  .btn-gold {
+    background: var(--gold); color: var(--black);
+    padding: 0.9rem 2.5rem; border-radius: 2px;
+    font-size: 1rem; font-weight: 500; text-decoration: none;
+    display: inline-block; transition: background 0.2s;
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+
+  .divider { height: 0.5px; background: var(--border); max-width: 1100px; margin: 0 auto; }
+
+  footer { background: var(--black); color: rgba(255,255,255,0.4); text-align: center; padding: 2rem; font-size: 0.8rem; }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">QR Flow</div>
+  <a href="#contact" class="nav-cta">Записаться на звонок</a>
+</nav>
+
+<div style="padding: 0 2rem;">
+  <div class="hero">
+    <div class="hero-tag">Для продавцов Amazon Private Label</div>
+    <h1>Покупатели возвращают корсеты.<br><em>Не потому что не понравились.</em><br>Потому что не знают свой размер.</h1>
+    <p class="hero-sub">QR Flow — готовая система, которая помогает покупателю выбрать правильный размер до покупки и удерживает его от возврата после. Построена на реальных данных о возвратах вашей линейки.</p>
+    <div class="hero-ctas">
+      <a href="#roi" class="btn-primary">Посчитать свои потери</a>
+      <a href="#how" class="btn-secondary">Как это работает</a>
+    </div>
+  </div>
+</div>
+
+<div class="stat-strip">
+  <div class="stat-strip-inner">
+    <div class="stat-item fade-in">
+      <span class="stat-num">55%</span>
+      <div class="stat-label">возвратов модели 103 L — «слишком маленький». Рекорд по всей линейке</div>
+    </div>
+    <div class="stat-item fade-in">
+      <span class="stat-num">47%</span>
+      <div class="stat-label">возвратов модели 105 XL связаны с бюстом — конструктивный просчёт</div>
+    </div>
+    <div class="stat-item fade-in">
+      <span class="stat-num">~45%</span>
+      <div class="stat-label">всех возвратов по линейке можно предотвратить правильной консультацией по размеру</div>
+    </div>
+    <div class="stat-item fade-in">
+      <span class="stat-num">$0</span>
+      <div class="stat-label">контактных данных покупателей даёт Amazon. QR Flow это меняет</div>
+    </div>
+  </div>
+</div>
+
+<section id="problem" class="fade-in">
+  <div class="section-label">Проблема</div>
+  <h2>Возвраты — не случайность.<br>Они следуют паттерну.</h2>
+  <p style="color: var(--muted); max-width: 580px; margin-top: 0.75rem;">На основе VoC-анализа 400+ реальных причин возвратов по вашей линейке корсетов:</p>
+
+  <div class="problem-grid">
+    <div class="problem-card fade-in">
+      <span class="problem-pct">103 L</span>
+      <h3>Критически маломерит</h3>
+      <p>55% возвратов размера L — «слишком маленький». Фразы «это никакой не Large» и «всё слишком мало» повторяются. Их L — это рыночный M.</p>
+      <p class="source-note">Источник: VoC Returns Analysis</p>
+    </div>
+    <div class="problem-card fade-in">
+      <span class="problem-pct">104</span>
+      <h3>Конструктивная проблема с чашкой</h3>
+      <p>45–50% возвратов по всем размерам — «бюст слишком большой», даже в размере S. Талия сидит хорошо, чашки — нет. Это проблема лекала, а не размерного чарта.</p>
+      <p class="source-note">Источник: VoC Returns Analysis</p>
+    </div>
+    <div class="problem-card fade-in">
+      <span class="problem-pct">105 XL</span>
+      <h3>Недостаточный охват размера</h3>
+      <p>42% возвратов XL — «слишком маленький». Покупатели, заказавшие и L, и XL, пишут что оба малы. Сегмент XL ожидает большего диапазона чем предлагает чарт.</p>
+      <p class="source-note">Источник: VoC Returns Analysis</p>
+    </div>
+    <div class="problem-card highlight fade-in">
+      <span class="problem-pct">108</span>
+      <h3>Проблема описания, а не размера</h3>
+      <p>60% возвратов Medium — «не соответствует ожиданиям». Ни одной жалобы на размер. Белое кружево в студийном свете выглядит иначе чем в реальности. Этот возврат на 100% предотвратим.</p>
+      <p class="source-note">Источник: VoC Returns Analysis</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="how" class="fade-in">
+  <div class="section-label">Как работает</div>
+  <h2>Один QR-код.<br>Два момента когда он спасает продажу.</h2>
+  <p style="color: var(--muted); max-width: 580px; margin-top: 0.75rem;">Система работает до покупки (осознанный выбор размера) и после (удержание от возврата). Оба сценария встроены в один автоматизированный поток.</p>
+
+  <div class="funnel-wrap" style="max-width: 640px;">
+    <div class="funnel-step fade-in">
+      <div class="funnel-num">1</div>
+      <div class="funnel-content">
+        <h3>Один QR-код на каждый цвет в листинге</h3>
+        <p>Фото упаковки конкретного цвета с напечатанным QR и текстом: «Вопросы по размеру? Сканируйте до покупки». В Family листинге фото привязаны к цвету — значит QR уже знает модель и цвет. Бот сразу переходит к вопросу о размере.</p>
+        <span class="tag">До покупки</span>
+      </div>
+    </div>
+    <div class="funnel-step fade-in">
+      <div class="funnel-num">2</div>
+      <div class="funnel-content">
+        <h3>Покупатель сканирует → Instagram DM через ManyChat</h3>
+        <p>QR открывает диалог с ботом в Instagram. Никаких форм. Никакого ввода email. Аккаунт покупателя в Instagram — это уже контакт. Он у вас автоматически.</p>
+        <span class="tag">Нулевой барьер входа</span>
+      </div>
+    </div>
+    <div class="funnel-step fade-in">
+      <div class="funnel-num">3</div>
+      <div class="funnel-content">
+        <h3>Бот задаёт 2 вопроса</h3>
+        <p>Обхват талии в дюймах. Обхват груди в дюймах (для овербюст моделей). Больше ничего. Занимает 30 секунд.</p>
+      </div>
+    </div>
+    <div class="funnel-step fade-in">
+      <div class="funnel-num">4</div>
+      <div class="funnel-content">
+        <h3>Мгновенная рекомендация размера</h3>
+        <p>Бот выдаёт точный рекомендованный размер для конкретной модели корсета — на основе реального чарта, не общего руководства. Для модели 103 добавляет: «Эта модель маломерит — если вы между размерами, берите на размер больше».</p>
+        <span class="tag">AI-логика, отдельно для каждой модели</span>
+      </div>
+    </div>
+    <div class="funnel-step fade-in">
+      <div class="funnel-num">5</div>
+      <div class="funnel-content">
+        <h3>Тот же QR внутри упаковки</h3>
+        <p>Покупатель уже купил, но не уверен — сканирует вкладыш. Бот определяет что товар уже куплен и переключается на: инструкцию по шнуровке, уход за корсетом, и мягкое «всё ещё не подходит? вот как сделать обмен».</p>
+        <span class="tag">После покупки</span>
+      </div>
+    </div>
+    <div class="funnel-step fade-in">
+      <div class="funnel-num">6</div>
+      <div class="funnel-content">
+        <h3>Аудитория остаётся в Instagram. Вы ею владеете.</h3>
+        <p>Каждый, кто отсканировал — теперь в вашей Instagram-аудитории. День 14: запрос отзыва. День 30: новая коллекция или кросс-продажа. Без Amazon как посредника.</p>
+        <span class="tag">Удержание</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="roi">
+  <div class="section-label">Деньги</div>
+  <h2>Сколько это стоит<br>вашему бизнесу.</h2>
+
+  <div class="roi-section fade-in">
+    <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 0.5rem;">Настройте под свою ситуацию:</p>
+    <div class="roi-grid">
+      <div class="roi-inputs">
+        <label>Продаж в месяц (единиц)</label>
+        <input type="range" id="units" min="50" max="2000" step="50" value="500">
+        <div class="val" id="units-val">500 единиц/мес</div>
+
+        <label>Текущий процент возвратов</label>
+        <input type="range" id="rrate" min="5" max="30" step="1" value="15">
+        <div class="val" id="rrate-val">15%</div>
+
+        <label>Средняя цена заказа</label>
+        <input type="range" id="aov" min="20" max="80" step="5" value="35">
+        <div class="val" id="aov-val">$35</div>
+
+        <label>Доля предотвратимых возвратов</label>
+        <input type="range" id="prevent" min="20" max="60" step="5" value="40">
+        <div class="val" id="prevent-val">40% от возвратов</div>
+
+        <p style="font-size: 0.75rem; color: var(--muted); margin-top: 1rem;">По данным VoC-анализа: 40–55% возвратов по линейке корсетов связаны с размером и напрямую предотвратимы при правильной консультации.</p>
+      </div>
+
+      <div class="roi-results">
+        <div class="roi-card">
+          <div class="label">Возвратов в месяц сейчас</div>
+          <div class="value cost" id="r-current">75 возвратов</div>
+        </div>
+        <div class="roi-card">
+          <div class="label">Выручка, теряемая на возвратах в месяц</div>
+          <div class="value cost" id="r-lost">$2 625</div>
+        </div>
+        <div class="roi-card">
+          <div class="label">Возвратов предотвращается в месяц</div>
+          <div class="value" id="r-prevented">30 возвратов</div>
+        </div>
+        <div class="roi-card">
+          <div class="label">Выручка, возвращённая в месяц</div>
+          <div class="value" id="r-recovered">$1 050</div>
+        </div>
+        <div class="roi-card" style="border-left: 3px solid #1a6b3c;">
+          <div class="label">Защищённая выручка за год</div>
+          <div class="value" id="r-annual" style="font-size: 2.2rem;">$12 600</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="pricing" class="fade-in">
+  <div class="section-label">Стоимость</div>
+  <h2>На вашей инфраструктуре.<br>Вы владеете всем.</h2>
+  <p style="color: var(--muted); max-width: 560px; margin-top: 0.75rem;">Вы платите за инструменты напрямую. Я настраиваю, подключаю, обучаю AI на данных вашего продукта и обслуживаю систему. Ваши данные не проходят ни через чьи серверы.</p>
+
+  <div class="pricing-grid">
+    <div class="pricing-card fade-in">
+      <div class="pricing-tier">Пилот</div>
+      <div class="pricing-sku">1–3 модели корсетов</div>
+      <div class="pricing-price">$400</div>
+      <div class="pricing-setup">разовая настройка + $199/мес</div>
+      <ul class="pricing-features">
+        <li>ManyChat бот настроен и обучен</li>
+        <li>QR-код под каждый цвет — бот сразу знает модель</li>
+        <li>Логика рекомендации размера под каждую модель</li>
+        <li>Концепт фото упаковки с QR для листинга</li>
+        <li>Ежемесячный отчёт по показателям</li>
+      </ul>
+    </div>
+
+    <div class="pricing-card featured fade-in">
+      <div class="featured-badge">Популярный выбор</div>
+      <div class="pricing-tier">Рост</div>
+      <div class="pricing-sku">До 10 моделей</div>
+      <div class="pricing-price">$500</div>
+      <div class="pricing-setup">разовая настройка + $299/мес</div>
+      <ul class="pricing-features">
+        <li>Всё из тарифа Пилот</li>
+        <li>Слой автоматизации n8n</li>
+        <li>Email-цепочка Klaviyo (5 касаний)</li>
+        <li>Дашборд отслеживания возвратов</li>
+        <li>A/B тест скриптов бота</li>
+        <li>Квартальное обновление базы знаний</li>
+      </ul>
+    </div>
+
+    <div class="pricing-card fade-in">
+      <div class="pricing-tier">Масштаб</div>
+      <div class="pricing-sku">25–100+ моделей</div>
+      <div class="pricing-price">Индивидуально</div>
+      <div class="pricing-setup">настройка от $700 + ретейнер</div>
+      <ul class="pricing-features">
+        <li>Всё из тарифа Рост</li>
+        <li>Шаблонная система для быстрого добавления SKU</li>
+        <li>Полная CRM-интеграция</li>
+        <li>Автоматизация кросс-продаж между линейками</li>
+        <li>Приоритетная поддержка + ежемесячный созвон</li>
+      </ul>
+    </div>
+  </div>
+
+  <p style="color: var(--muted); font-size: 0.85rem; margin-top: 2rem;">Стоимость инструментов, которые вы оплачиваете напрямую: ManyChat Pro ~$15/мес · n8n Cloud ~$24/мес · Klaviyo от $20/мес. Итого платформа: ~$60–100/мес на тарифе Рост.</p>
+</section>
+
+<div class="divider"></div>
+
+<section class="fade-in">
+  <div class="section-label">Сроки</div>
+  <h2>От нуля до запуска<br>за 4 недели.</h2>
+
+  <div class="timeline">
+    <div class="timeline-row fade-in">
+      <div class="timeline-week">Неделя 1</div>
+      <div class="timeline-content">
+        <h3>Контент и визуал</h3>
+        <p>Дизайн QR-кода, концепт фото упаковки для листинга, написание скриптов бота для каждой модели. Вы согласовываете всё до запуска.</p>
+      </div>
+    </div>
+    <div class="timeline-row fade-in">
+      <div class="timeline-week">Неделя 2</div>
+      <div class="timeline-content">
+        <h3>Техническая настройка</h3>
+        <p>Настройка ManyChat, построение флоу для каждой модели, подключение Instagram, привязка QR-кодов и полное тестирование цепочки.</p>
+      </div>
+    </div>
+    <div class="timeline-row fade-in">
+      <div class="timeline-week">Неделя 3</div>
+      <div class="timeline-content">
+        <h3>База знаний AI + тестирование</h3>
+        <p>Логика размеров обучена на ваших реальных чартах. Бот протестирован на 20+ реальных сценариях покупателей. Обработаны пограничные случаи (между размерами, петит, плюс-сайз).</p>
+      </div>
+    </div>
+    <div class="timeline-row fade-in">
+      <div class="timeline-week">Неделя 4</div>
+      <div class="timeline-content">
+        <h3>Запуск</h3>
+        <p>QR-коды готовы к печати. Фото в листинге обновлено. Бот работает. Данные о сканированиях видны с первого дня.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="fade-in">
+  <div class="section-label">Вопросы</div>
+  <h2>Частые вопросы.</h2>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">Это разрешено правилами Amazon?</div>
+      <div class="faq-a">Да. Фото в листинге показывает физическую упаковку с напечатанным QR — это товарная фотография, а не ссылка-редирект. Amazon не может ограничивать то, что напечатано на физической упаковке. QR на вкладыше внутри упаковки также соответствует правилам, если ведёт на поддержку продукта, а не запрос отзыва. Мы никогда не просим отзывы через этот флоу.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Кому принадлежат данные покупателей?</div>
+      <div class="faq-a">Вам, полностью. Все инструменты (ManyChat, Klaviyo, n8n) оформлены на ваши аккаунты с вашей оплатой. Если вы прекращаете работу с нами — ничего не теряется, система продолжает работать под вашим логином.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Что если я добавлю новую модель корсета?</div>
+      <div class="faq-a">Новые SKU подключаются примерно за 30 минут по мастер-шаблону. Логика размеров, скрипт бота и QR клонируются и адаптируются. При 10+ SKU это включено в тариф Рост.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Сколько моего времени это занимает в месяц?</div>
+      <div class="faq-a">Примерно 1–2 часа в месяц с вашей стороны — просмотр ежемесячного отчёта и согласование обновлений по продукту. Всё остальное автоматизировано или обслуживается нами.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Какое реальное влияние на процент возвратов?</div>
+      <div class="faq-a">По данным VoC-анализа вашей линейки, около 40–55% возвратов связаны с размером. Если даже 30% тех, кто сканирует до покупки, выберут правильный размер, а 20% тех, кто сканирует после — не вернут товар, математика говорит сама за себя. Точные цифры зависят от доли покупателей, которые сканируют QR. Она растёт по мере того как фото в листинге набирает показы.</div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-final" id="contact">
+  <div class="cta-final-inner">
+    <h2>Готовы вернуть эти деньги?</h2>
+    <p>Начните с пилота: одна модель корсета, 4 недели, $400 настройка. Посмотрите на цифры прежде чем принять решение о полной системе.</p>
+    <a href="mailto:hello@qrflow.io" class="btn-gold">Записаться на 30-минутный звонок</a>
+  </div>
+</div>
+
+<footer>
+  <p>QR Flow — AI-система постпокупочной поддержки для продавцов Amazon. Все данные в этой презентации основаны на реальном VoC-анализе возвратов.</p>
+</footer>
+
+<script>
+  const units = document.getElementById('units');
+  const rrate = document.getElementById('rrate');
+  const aov = document.getElementById('aov');
+  const prevent = document.getElementById('prevent');
+
+  function update() {
+    const u = parseInt(units.value);
+    const r = parseInt(rrate.value) / 100;
+    const a = parseInt(aov.value);
+    const p = parseInt(prevent.value) / 100;
+
+    document.getElementById('units-val').textContent = u.toLocaleString('ru') + ' единиц/мес';
+    document.getElementById('rrate-val').textContent = Math.round(r * 100) + '%';
+    document.getElementById('aov-val').textContent = '$' + a;
+    document.getElementById('prevent-val').textContent = Math.round(p * 100) + '% от возвратов';
+
+    const returns = Math.round(u * r);
+    const lost = Math.round(returns * a);
+    const prevented = Math.round(returns * p);
+    const recovered = Math.round(prevented * a);
+    const annual = recovered * 12;
+
+    document.getElementById('r-current').textContent = returns.toLocaleString('ru') + ' возвратов';
+    document.getElementById('r-lost').textContent = '$' + lost.toLocaleString('ru');
+    document.getElementById('r-prevented').textContent = prevented.toLocaleString('ru') + ' возвратов';
+    document.getElementById('r-recovered').textContent = '$' + recovered.toLocaleString('ru');
+    document.getElementById('r-annual').textContent = '$' + annual.toLocaleString('ru');
+  }
+
+  [units, rrate, aov, prevent].forEach(el => el.addEventListener('input', update));
+  update();
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
